@@ -1,0 +1,7 @@
+.env*
+*.log
+*.dpapi
+*.pem
+node_modules/
+.DS_Store
+Thumbs.db
