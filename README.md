@@ -6,7 +6,7 @@ A virtual jacket can look great worn open. Will it close? Rehem puts a Clothsy A
 
 ## Try it in two minutes
 
-1. Choose **Rust canvas**. Toggle **Before**, **Try-on** and **Listing**. Use **Photo check** and inspect the pocket. The four blue stitches visible in the listing disappear in the generated image. The two crop positions were marked by hand.
+1. Choose **Rust canvas**. Toggle **Before**, **Try-on** and **Listing**. Click the magnifier on the pocket or open **Detail check**. The four blue stitches visible in the listing disappear in the generated image. The two crop positions were marked by hand.
 2. Open **Chest width**. A 49 cm jacket is 5 cm narrower when flat than the 54 cm reference. Even allowing for tape error the difference lies between −6.5 and −3.5 cm. Open **Draft a seller question**. It asks about that measurement, the missing sleeve length and the repair. It never sends anything.
 3. Compare all three jackets. Select **Indigo denim** and toggle **Room for a sweater**. The same measured jacket now needs a closer check. Edit the reference or add a listing with your own measurements. Reload to discard edits.
 
@@ -31,7 +31,7 @@ node server.mjs
 
 Open [127.0.0.1:8791](http://127.0.0.1:8791). The default is the same gallery as the public site. For a fresh render, supply your own Clothsy developer key via the `CLOTHSY_API_KEY` environment variable to the server process before starting it. Keep the key private and off the client. This is a single-user loopback server. Do not publish it or forward its port.
 
-**Optional live test.** Add a listing, attach `assets/oxide.png` and save it. Select **Create a live AI try-on**, choose `assets/case-mira.png` as the adult and review the consent notice. Proceed only if you agree to the provider terms and have credits. The example assets are provided for testing the project. A new render uses a Clothsy credit. Live mode allows up to three distinct transactions per server session.
+**Optional live test.** Add a listing, attach `assets/oxide.png` and save it. Select **Create a live AI try-on**, keep the fictional adult option checked and review the consent notice. Proceed only if you agree to the provider terms and have credits. The example assets are provided for testing the project. A new render uses a Clothsy credit. Live mode allows up to three distinct transactions per server session.
 
 - `server.mjs` checks the local origin, consent, file types and sizes, then checks available credits. It derives a stable transaction key from the two inputs and title.
 - `clothsy.mjs` uploads both images to `/api/v1/images` and submits the two IDs to `/api/v1/tryons`. It polls the returned ID, including when a replayed POST succeeds without an image address. It retries temporary errors with the same transaction key and downloads the result from the provider.
